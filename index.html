@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Oculto - Sorteio Fácil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Cadastro -->
+        <div id="tela-cadastro" class="tela ativa">
+            <div class="header">
+                <div class="icone-principal">🎁</div>
+                <h1>Amigo Oculto</h1>
+                <p class="subtitulo">Adicione os participantes para começar o sorteio</p>
+            </div>
+
+            <div class="formulario">
+                <div class="input-grupo">
+                    <input 
+                        type="text" 
+                        id="input-nome" 
+                        placeholder="Digite o nome do participante"
+                        maxlength="50"
+                    >
+                    <button id="btn-adicionar" class="btn btn-primario">
+                        <span>➕</span> Adicionar
+                    </button>
+                </div>
+                <div id="mensagem-erro" class="mensagem-erro"></div>
+            </div>
+
+            <div class="lista-participantes">
+                <h2>Participantes <span id="contador-participantes">(0)</span></h2>
+                <ul id="lista-nomes"></ul>
+                <div id="aviso-minimo" class="aviso">
+                    ⚠️ Mínimo de 3 participantes necessários
+                </div>
+            </div>
+
+            <button id="btn-iniciar-sorteio" class="btn btn-destaque" disabled>
+                🎲 Iniciar Sorteio
+            </button>
+        </div>
+
+        <!-- Tela de Revelação -->
+        <div id="tela-revelacao" class="tela">
+            <div class="header">
+                <div class="icone-principal">🎭</div>
+                <h1>Revelação Individual</h1>
+                <p class="subtitulo">Cada participante deve ver apenas o seu amigo</p>
+            </div>
+
+            <div class="progresso">
+                <div class="progresso-texto">
+                    <span id="progresso-atual">0</span> de <span id="progresso-total">0</span> revelados
+                </div>
+                <div class="progresso-barra">
+                    <div id="progresso-preenchimento" class="progresso-preenchimento"></div>
+                </div>
+            </div>
+
+            <div class="card-revelacao">
+                <div class="participante-vez">
+                    <p class="label">Vez de:</p>
+                    <h2 id="nome-participante-atual" class="nome-destaque">---</h2>
+                </div>
+
+                <div id="area-revelar" class="area-revelar">
+                    <button id="btn-revelar" class="btn-revelar">
+                        <span class="icone-revelar">👁️</span>
+                        <span>Toque para revelar seu amigo oculto</span>
+                    </button>
+                </div>
+
+                <div id="area-resultado" class="area-resultado escondido">
+                    <div class="revelacao-animacao">
+                        <p class="label">Seu amigo oculto é:</p>
+                        <h2 id="nome-amigo-revelado" class="nome-amigo">---</h2>
+                        <div class="timer-container">
+                            <div class="timer-icone">⏱️</div>
+                            <div id="timer-display" class="timer-display">5</div>
+                        </div>
+                        <p class="aviso-privacidade">🔒 Memorize e não mostre para ninguém!</p>
+                    </div>
+                </div>
+
+                <button id="btn-proximo" class="btn btn-secundario escondido">
+                    Próximo →
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela de Conclusão -->
+        <div id="tela-conclusao" class="tela">
+            <div class="header">
+                <div class="icone-principal animacao-sucesso">🎉</div>
+                <h1>Sorteio Concluído!</h1>
+                <p class="subtitulo">Todos os participantes já conhecem seus amigos ocultos</p>
+            </div>
+
+            <div class="card-conclusao">
+                <div class="confete">🎊</div>
+                <h2>Bom jogo a todos!</h2>
+                <p>Lembre-se: mantenha o segredo até a revelação final!</p>
+                
+                <div class="resumo">
+                    <div class="resumo-item">
+                        <span class="icone">👥</span>
+                        <span><strong id="total-participantes-final">0</strong> participantes</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span class="icone">✅</span>
+                        <span>Sorteio realizado com sucesso</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-novo-sorteio" class="btn btn-destaque">
+                🔄 Fazer Novo Sorteio
+            </button>
+        </div>
+    </div>
+
+    <footer class="rodape">
+        <p>💚 Amigo Oculto - Privacidade garantida (100% local)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
